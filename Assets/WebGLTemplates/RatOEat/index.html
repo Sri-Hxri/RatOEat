@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <link rel="icon" type="image/png" href="TemplateData/favicon.png">
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f4a272; }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #0b0a0c; outline: none; }
+    #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+              background: #f4a272; transition: opacity .5s ease; font-family: Georgia, serif; color: #5b5656; }
+    #loader.done { opacity: 0; pointer-events: none; }
+    #title { width: min(62vw, 640px); height: auto; animation: bob 2.4s ease-in-out infinite; }
+    #track { position: relative; width: min(60vw, 560px); height: 14px; margin-top: 7vh; border-radius: 7px; background: rgba(58,54,54,.25); }
+    #fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 7px; background: #5b5656; transition: width .2s; }
+    #rat { position: absolute; top: -48px; left: 0%; width: 64px; transform: translateX(-50%); transition: left .2s; animation: scurry .25s ease-in-out infinite alternate; }
+    #cheese { position: absolute; top: -34px; right: -42px; width: 44px; }
+    #msg { margin-top: 26px; font-size: 22px; letter-spacing: .5px; opacity: .85; }
+    #err { display: none; max-width: 70vw; margin-top: 20px; font: 15px/1.4 sans-serif; color: #7a1d1d; background: #fff4e6; padding: 10px 14px; border-radius: 10px; }
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+    @keyframes scurry { from { margin-top: 0 } to { margin-top: -4px } }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loader">
+    <img id="title" src="TemplateData/title.png" alt="rat O eat">
+    <div id="track">
+      <div id="fill"></div>
+      <img id="rat" src="TemplateData/rat.png" alt="">
+      <img id="cheese" src="TemplateData/cheese.png" alt="">
+    </div>
+    <div id="msg">sniffing out the cheese...</div>
+    <div id="err"></div>
+  </div>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+    var loader = document.querySelector("#loader");
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+      frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+      workerUrl: buildUrl + "/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+      codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      showBanner: function (msg, type) { if (type === "error") showError(msg); else console.warn(msg); }
+    };
+
+    function showError(msg) {
+      var e = document.querySelector("#err");
+      e.style.display = "block";
+      e.textContent = msg;
+    }
+
+    var lines = ["sniffing out the cheese...", "tiptoeing past the cat...", "charging the flashlight...", "nibbling the crumbs..."];
+    var li = 0;
+    var msgTimer = setInterval(function () { li = (li + 1) % lines.length; document.querySelector("#msg").textContent = lines[li]; }, 1800);
+
+    function setProgress(p) {
+      var pct = Math.round(p * 100) + "%";
+      document.querySelector("#fill").style.width = pct;
+      document.querySelector("#rat").style.left = pct;
+    }
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = function () {
+      createUnityInstance(canvas, config, setProgress).then(function (unityInstance) {
+        setProgress(1);
+        clearInterval(msgTimer);
+        loader.classList.add("done");
+        canvas.focus();
+        window.addEventListener("pointerdown", function () { canvas.focus(); });
+      }).catch(function (message) { showError(message); });
+    };
+    script.onerror = function () { showError("Could not load the game files. Try refreshing the page."); };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

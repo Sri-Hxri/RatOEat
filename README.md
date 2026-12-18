@@ -29,6 +29,18 @@ Open the project in **Unity 6000.6.2f1** (URP 2D, Input System), open `Assets/Ra
 
 <p float="left"><img src="Docs/level1.jpg" width="32%"/> <img src="Docs/level2.jpg" width="32%"/> <img src="Docs/level3.jpg" width="32%"/></p>
 
+## Building for itch.io
+
+Use the **RatOEat** menu in the Unity editor:
+
+* **Build Web (itch.io)** writes `Builds/Web/` (gzip with decompression fallback, plus a custom orange loading page from `Assets/WebGLTemplates/RatOEat`).
+* **Build Windows** writes `Builds/Windows/RatOEat.exe`.
+* **Build Both** runs both.
+
+Zip the *contents* of `Builds/Web` (with `index.html` at the root) and upload it as an HTML game at 1280×720. Zip `Builds/Windows` without the `*_BackUpThisFolder_ButDontShipItWithYourGame` folder for the download. The page text, cover and screenshots are in `Docs/itch/`.
+
+![gameplay](Docs/screenshot_gameplay.png)
+
 ## Project layout
 
 ```

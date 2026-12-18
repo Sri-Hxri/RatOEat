@@ -27,8 +27,10 @@ namespace RatOEat
         {
             music = gameObject.AddComponent<AudioSource>();
             music.loop = true; music.playOnAwake = false; music.clip = Res.Clip("music");
-            musicFilter = gameObject.AddComponent<AudioLowPassFilter>();
+#if !UNITY_WEBGL
+            musicFilter = gameObject.AddComponent<AudioLowPassFilter>();   // not supported on WebGL
             musicFilter.cutoffFrequency = 22000f;
+#endif
             var hgo = new GameObject("Heartbeat"); hgo.transform.SetParent(transform);
             heart = hgo.AddComponent<AudioSource>(); heart.loop = true; heart.volume = 0; heart.playOnAwake = false;
             for (int i = 0; i < 14; i++)
@@ -66,10 +68,11 @@ namespace RatOEat
             float dt = Time.unscaledDeltaTime;
             if (music != null)
             {
-                music.volume = Mathf.MoveTowards(music.volume, musicTarget * Save.Music * 0.7f, dt * 0.8f);
+                float duck = musicFilter == null ? Mathf.Lerp(0.45f, 1f, Mathf.InverseLerp(700f, 22000f, lowpassTarget)) : 1f; // web has no low-pass filter: duck instead
+                music.volume = Mathf.MoveTowards(music.volume, musicTarget * Save.Music * 0.7f * duck, dt * 0.8f);
                 music.pitch = Mathf.MoveTowards(music.pitch, musicPitch, dt * 0.3f);
             }
-            musicFilter.cutoffFrequency = Mathf.Lerp(musicFilter.cutoffFrequency, lowpassTarget, dt * 4f);
+            if (musicFilter != null) musicFilter.cutoffFrequency = Mathf.Lerp(musicFilter.cutoffFrequency, lowpassTarget, dt * 4f);
         }
 
         // ------------------------------------------------------------------ synthesis

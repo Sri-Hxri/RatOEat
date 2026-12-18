@@ -33,11 +33,11 @@ namespace RatOEat
         {
             visual = new GameObject("Visual").transform; visual.SetParent(transform, false);
             squash = visual.gameObject.AddComponent<Squash>();
-            body = new GameObject("Body").AddComponent<SpriteRenderer>();
+            body = new GameObject("Body").AddComponent<SpriteRenderer>().Lit();
             body.transform.SetParent(visual, false);
             body.sprite = Res.Art("cat_body", Res.PPU_CAT, new Vector2(0.5f, 0.45f));
             body.sortingOrder = Sorting.Cat;
-            eyes = new GameObject("Eyes").AddComponent<SpriteRenderer>();
+            eyes = new GameObject("Eyes").AddComponent<SpriteRenderer>().Lit();
             eyes.transform.SetParent(visual, false);
             eyes.transform.localPosition = new Vector3(0, (880 * 0.55f - 215) / Res.PPU_CAT, 0);
             eyes.sprite = Res.Art("cat_eyes", Res.PPU_CAT);

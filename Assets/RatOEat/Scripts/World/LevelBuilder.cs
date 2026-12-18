@@ -71,7 +71,7 @@ namespace RatOEat
             b.bounds = new Rect(-size / 2f, size);
 
             // Floor (floors, rugs and walls are baked into one image)
-            var bg = new GameObject("Floor").AddComponent<SpriteRenderer>();
+            var bg = new GameObject("Floor").AddComponent<SpriteRenderer>().Lit();
             bg.transform.SetParent(root, false);
             bg.sprite = Res.Sprite("Levels/" + L.id, Res.PPU_LEVEL, new Vector2(.5f, .5f), Vector4.zero);
             bg.sortingOrder = Sorting.Floor;
@@ -116,7 +116,7 @@ namespace RatOEat
                 go.transform.SetParent(furn, false);
                 go.transform.localPosition = L.ToWorld(p.cx, p.cy);
                 go.transform.localRotation = Quaternion.Euler(0, 0, p.rot);
-                var sr = go.AddComponent<SpriteRenderer>();
+                var sr = go.AddComponent<SpriteRenderer>().Lit();
                 sr.sprite = Res.Furniture(p.name);
                 sr.sortingOrder = Sorting.Furniture;
                 var sz = new Vector2(p.w * u, p.h * u);

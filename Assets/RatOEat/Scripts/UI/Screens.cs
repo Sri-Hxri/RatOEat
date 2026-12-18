@@ -119,11 +119,16 @@ namespace RatOEat
 
             var col = K.Rect("Buttons", s);
             K.Place(col, new Vector2(.5f, 0f), new Vector2(0, 150), new Vector2(460, 420), new Vector2(.5f, 0f));
+#if UNITY_WEBGL
+            col.anchoredPosition = new Vector2(0, 190);
+#endif
             var vl = col.gameObject.AddComponent<VerticalLayoutGroup>(); vl.spacing = 18; vl.childAlignment = TextAnchor.UpperCenter; vl.childControlHeight = false; vl.childControlWidth = false;
             K.Button(col, "play", new Vector2(420, 92), () => Show(Id.Levels), 54);
             K.Button(col, "how to play", new Vector2(420, 80), () => Show(Id.HowTo));
             K.Button(col, "settings", new Vector2(420, 80), () => Show(Id.Settings));
+#if !UNITY_WEBGL
             K.Button(col, "quit", new Vector2(420, 80), Quit);
+#endif
 
             var hint = K.Text(s, "\u201c press space to start \u201d", 40, K.Ink);
             K.Place(hint.rectTransform, new Vector2(.5f, 0f), new Vector2(0, 95), new Vector2(900, 60), new Vector2(.5f, .5f));
@@ -131,7 +136,7 @@ namespace RatOEat
 
             menuStats = K.Text(s, "", 30, K.InkDark, false, TextAlignmentOptions.BottomRight);
             K.Place(menuStats.rectTransform, new Vector2(1, 0), new Vector2(-40, 30), new Vector2(700, 120), new Vector2(1, 0));
-            var ver = K.Text(s, "remastered", 28, new Color(0.36f, 0.33f, 0.33f, 0.6f), true, TextAlignmentOptions.BottomLeft);
+            var ver = K.Text(s, "remastered  v" + Application.version, 28, new Color(0.36f, 0.33f, 0.33f, 0.6f), true, TextAlignmentOptions.BottomLeft);
             K.Place(ver.rectTransform, new Vector2(0, 0), new Vector2(40, 30), new Vector2(400, 60), new Vector2(0, 0));
         }
 

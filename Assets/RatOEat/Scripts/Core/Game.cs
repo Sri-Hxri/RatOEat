@@ -47,8 +47,10 @@ namespace RatOEat
         void Awake()
         {
             I = this;
+#if !UNITY_WEBGL
             Application.targetFrameRate = 120;
             QualitySettings.vSyncCount = 1;
+#endif
             Sfx.Create();
             CameraRig.Create();
             ui = Screens.Create(this);
@@ -178,6 +180,13 @@ namespace RatOEat
                 if (Controls.Retry || (Controls.Confirm && ui.Current == Screens.Id.Over)) Restart();
                 return;
             }
+#if UNITY_EDITOR
+            if (UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.f9Key.wasPressedThisFrame)
+            {
+                System.IO.Directory.CreateDirectory("Screenshots");
+                ScreenCapture.CaptureScreenshot($"Screenshots/shot_{System.DateTime.Now:HHmmss}.png");
+            }
+#endif
             if (Mode != State.Playing || Rat == null || busy) return;
 #if UNITY_EDITOR
             if (UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.f8Key.wasPressedThisFrame) { Rat.Autopilot = !Rat.Autopilot; ui.Toast(Rat.Autopilot ? "autopilot on" : "autopilot off", 1f); }

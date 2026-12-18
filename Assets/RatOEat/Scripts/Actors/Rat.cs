@@ -56,7 +56,7 @@ namespace RatOEat
             visual = new GameObject("Visual").transform; visual.SetParent(transform, false);
             squash = visual.gameObject.AddComponent<Squash>();
             var bodyGo = new GameObject("Body"); bodyGo.transform.SetParent(visual, false);
-            body = bodyGo.AddComponent<SpriteRenderer>();
+            body = bodyGo.AddComponent<SpriteRenderer>().Lit();
             body.sprite = Res.Art("rat_body", Res.PPU_RAT, new Vector2(0.5f, 0.42f));
             body.sortingOrder = Sorting.Rat;
 
@@ -64,7 +64,7 @@ namespace RatOEat
             Vector3[] fp = { new Vector3(-0.3f, 0.22f), new Vector3(0.3f, 0.22f), new Vector3(-0.34f, -0.42f), new Vector3(0.34f, -0.42f) };
             foreach (var p in fp)
             {
-                var f = new GameObject("Foot").AddComponent<SpriteRenderer>();
+                var f = new GameObject("Foot").AddComponent<SpriteRenderer>().Lit();
                 f.sprite = footSprite; f.sortingOrder = Sorting.RatFeet;
                 f.transform.SetParent(visual, false); f.transform.localPosition = p;
                 feet.Add(f.transform); feetHome.Add(p);

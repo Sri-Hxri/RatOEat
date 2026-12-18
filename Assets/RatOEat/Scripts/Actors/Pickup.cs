@@ -22,7 +22,7 @@ namespace RatOEat
             p.kind = k; p.lifetime = lifetime; p.seed = Random.value * 10f;
             var col = go.AddComponent<CircleCollider2D>(); col.isTrigger = true; col.radius = 0.5f;
             p.vis = new GameObject("Visual").transform; p.vis.SetParent(go.transform, false);
-            p.sr = p.vis.gameObject.AddComponent<SpriteRenderer>();
+            p.sr = p.vis.gameObject.AddComponent<SpriteRenderer>().Lit();
             p.sr.sortingOrder = Sorting.Pickup;
             Color gc; float gr, gi;
             switch (k)
@@ -80,7 +80,7 @@ namespace RatOEat
             go.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0, 4) * 90f + Random.Range(-15f, 15f));
             var tr = go.AddComponent<Trap>();
             var col = go.AddComponent<BoxCollider2D>(); col.isTrigger = true; col.size = new Vector2(0.55f, 0.85f);
-            tr.sr = go.AddComponent<SpriteRenderer>();
+            tr.sr = go.AddComponent<SpriteRenderer>().Lit();
             tr.sr.sprite = Res.Art("trap", Res.PPU_TRAP);
             tr.sr.sortingOrder = Sorting.Trap;
             return tr;

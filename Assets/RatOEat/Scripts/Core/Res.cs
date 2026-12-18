@@ -4,6 +4,12 @@ using UnityEngine;
 
 namespace RatOEat
 {
+    public static class SpriteExt
+    {
+        /// <summary>Runtime-created SpriteRenderers in a player build get Unity's built-in unlit material, so set URP's lit 2D material explicitly.</summary>
+        public static SpriteRenderer Lit(this SpriteRenderer sr) { sr.sharedMaterial = Res.LitSprite; return sr; }
+    }
+
     /// <summary>Loads and caches art, audio and fonts from Resources so the game can build itself at runtime.</summary>
     public static class Res
     {
